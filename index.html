@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi RPM SMP Negeri 3 Mojolaban — Siap Edit .docx</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Library docx untuk membuat file .docx asli di sisi klien -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <!-- FileSaver.js untuk mengunduh blob -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <!-- Mammoth.js untuk membaca teks/placeholder dari template .docx yang diunggah (opsional) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom scrollbar lembut */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .paper-preview {
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .paper-preview { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="Logo SMP Negeri 3 Mojolaban" class="w-10 h-10 object-contain shrink-0">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Aplikasi RPM SMP Negeri 3 Mojolaban</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Fase D • Pembelajaran Mendalam (8 Dimensi • 3 Prinsip • 3 Pengalaman • 4 Kerangka)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Ekspor .docx Asli + 10 Soal
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- PANEL KIRI: FORM INPUT RINGKAS -->
+      <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 no-print">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-bold text-slate-900">1. Input Utama RPP SMP</h2>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">Fase D</span>
+        </div>
+
+        <form id="modulForm" class="space-y-4" novalidate>
+          <!-- Mata Pelajaran -->
+          <div>
+            <label for="mapel" class="block text-xs font-semibold text-slate-700 mb-1">
+              Mata Pelajaran <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="mapel"
+              list="mapelSmpList"
+              required
+              placeholder="Contoh: Matematika, IPA, IPS, Informatika"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              value="Matematika"
+            />
+            <datalist id="mapelSmpList">
+              <option value="Matematika"></option>
+              <option value="Bahasa Indonesia"></option>
+              <option value="IPA"></option>
+              <option value="IPS"></option>
+              <option value="Informatika"></option>
+              <option value="PPKn"></option>
+              <option value="Bahasa Inggris"></option>
+              <option value="Pendidikan Agama Islam dan Budi Pekerti"></option>
+            </datalist>
+          </div>
+
+          <!-- Materi / Topik Pokok -->
+          <div>
+            <label for="materi" class="block text-xs font-semibold text-slate-700 mb-1">
+              Materi / Topik Pokok <span class="text-rose-500">*</span>
+            </label>
+            <textarea
+              id="materi"
+              rows="2"
+              required
+              placeholder="Contoh: Sistem Persamaan Linear Dua Variabel (SPLDV)"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            >Sistem Persamaan Linear Dua Variabel (SPLDV)</textarea>
+          </div>
+
+          <!-- Nama Guru -->
+          <div>
+            <label for="namaGuru" class="block text-xs font-semibold text-slate-700 mb-1">
+              Nama Guru <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="namaGuru"
+              required
+              placeholder="Contoh: Ari Maryanto, S.Pd., M.Pd.I."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              value="Ari Maryanto, S.Pd., M.Pd.I."
+            />
+          </div>
+
+          <!-- NIP Guru (Opsional) -->
+          <div>
+            <label for="nipGuru" class="block text-xs font-semibold text-slate-700 mb-1">
+              NIP <span class="text-slate-400 font-normal">(opsional, kosongkan jika honorer)</span>
+            </label>
+            <input
+              type="text"
+              id="nipGuru"
+              placeholder="Kosongkan untuk guru honorer (-)"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+
+          <!-- Kelas SMP & Jumlah JP Manual -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="jenjang" class="block text-xs font-semibold text-slate-700 mb-1">
+                Kelas SMP (Fase D)
+              </label>
+              <select id="jenjang" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Kelas VII">Kelas VII</option>
+                <option value="Kelas VIII" selected>Kelas VIII</option>
+                <option value="Kelas IX">Kelas IX</option>
+              </select>
+            </div>
+            <div>
+              <label for="jumlahJp" class="block text-xs font-semibold text-slate-700 mb-1">
+                Jumlah JP <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="number"
+                id="jumlahJp"
+                min="1"
+                max="24"
+                step="1"
+                required
+                value="3"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+          </div>
+
+          <!-- Info Otomatis Durasi & Pertemuan -->
+          <div id="jpSummary" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-600 flex items-center justify-between">
+            <span>Estimasi: <strong>3 JP × 40 menit = 120 menit</strong></span>
+            <span class="font-medium text-indigo-700">1 Pertemuan</span>
+          </div>
+
+          <!-- Model Pembelajaran -->
+          <div>
+            <label for="modelPembelajaran" class="block text-xs font-semibold text-slate-700 mb-1">
+              Model Pembelajaran <span class="text-rose-500">*</span>
+            </label>
+            <select id="modelPembelajaran" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Discovery Guided Learning">Discovery Guided Learning (Penemuan Terbimbing)</option>
+              <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option>
+              <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option>
+              <option value="Inquiry Learning">Inquiry Learning (Inkuiri)</option>
+              <option value="Cooperative Learning">Cooperative Learning (Kooperatif)</option>
+            </select>
+          </div>
+
+          <!-- Strategi Pembelajaran -->
+          <div>
+            <label for="strategiPembelajaran" class="block text-xs font-semibold text-slate-700 mb-1">
+              Strategi Pembelajaran
+            </label>
+            <input
+              type="text"
+              id="strategiPembelajaran"
+              placeholder="Contoh: Diskusi kelompok, presentasi, dan bermain peran"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              value="Diskusi kelompok, presentasi, dan bermain peran"
+            />
+          </div>
+
+          <!-- Metode Pembelajaran -->
+          <div>
+            <label for="metodePembelajaran" class="block text-xs font-semibold text-slate-700 mb-1">
+              Metode Pembelajaran
+            </label>
+            <input
+              type="text"
+              id="metodePembelajaran"
+              placeholder="Contoh: Ceramah interaktif, tanya jawab, penugasan, demonstrasi"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              value="Tanya jawab, diskusi, demonstrasi, dan penugasan"
+            />
+          </div>
+
+          <!-- Teknik Pembelajaran -->
+          <div>
+            <label for="teknikPembelajaran" class="block text-xs font-semibold text-slate-700 mb-1">Teknik Pembelajaran (opsional)</label>
+            <input type="text" id="teknikPembelajaran" placeholder="Contoh: Think-Pair-Share, Jigsaw, Gallery Walk" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+          </div>
+
+          <!-- Preset Identitas Sekolah SMP (Tersimpan di localStorage) -->
+          <details class="group border border-slate-200 rounded-xl bg-slate-50/70">
+            <summary class="cursor-pointer list-none px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-700 select-none">
+              <span>Preset Sekolah SMP (Tersimpan Otomatis)</span>
+              <svg class="w-4 h-4 text-slate-500 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </summary>
+            <div class="px-3.5 pb-3.5 pt-2 space-y-2.5 border-t border-slate-200/80">
+              <div>
+                <label for="sekolah" class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Sekolah SMP/MTs</label>
+                <input type="text" id="sekolah" value="SMP Negeri 3 Mojolaban" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="npsn" class="block text-[11px] font-semibold text-slate-600 mb-1">NPSN</label>
+                  <input type="text" id="npsn" placeholder="Opsional" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label for="menitPerJp" class="block text-[11px] font-semibold text-slate-600 mb-1">Durasi / JP (menit)</label>
+                  <input type="number" id="menitPerJp" min="20" max="90" value="40" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="namaKepsek" class="block text-[11px] font-semibold text-slate-600 mb-1">Kepala Sekolah</label>
+                  <input type="text" id="namaKepsek" value="Hariyanto Wiyatno, S.Pd., M.Pd." class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label for="nipKepsek" class="block text-[11px] font-semibold text-slate-600 mb-1">NIP Kepsek</label>
+                  <input type="text" id="nipKepsek" value="19711231 199903 1 029" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label for="kotaTanggal" class="block text-[11px] font-semibold text-slate-600 mb-1">Kota &amp; Tanggal</label>
+                <input type="text" id="kotaTanggal" value="Mojolaban, 28 Desember 2026" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+              </div>
+            </div>
+          </details>
+
+          <!-- Error Box -->
+          <div id="errorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700"></div>
+
+          <!-- Panel Penalaran AI -->
+          <div class="space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/40 p-3 text-xs">
+            <div class="font-bold text-indigo-800 flex items-center justify-between">
+              <span>Penalaran AI &amp; 10 Contoh Soal</span>
+              <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px]">HOTS</span>
+            </div>
+            <label class="block font-semibold text-slate-700">Kunci API Gemini
+              <input type="password" id="apiKey" autocomplete="off" placeholder="Tempel dari Google AI Studio" class="w-full mt-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">
+            </label>
+            <label class="block font-semibold text-slate-700">Model AI
+              <input type="text" id="aiModel" value="gemini-3-flash-preview" class="w-full mt-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">
+            </label>
+            <label class="flex items-center gap-2 text-slate-700 cursor-pointer">
+              <input type="checkbox" id="modeDalam" checked class="rounded text-indigo-600">
+              <span>Penalaran mendalam (2 tahap, kritik &amp; revisi)</span>
+            </label>
+            <label class="block font-semibold text-slate-700">Arahan pendalaman
+              <input type="text" id="fokus" placeholder="mis. konteks pasar tradisional, soal lebih menantang" class="w-full mt-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">
+            </label>
+            <button type="button" id="btnDalami" disabled class="w-full rounded-lg border border-indigo-600 bg-white hover:bg-indigo-50 text-indigo-700 font-semibold py-2 disabled:opacity-40 transition">
+              Perdalam RPP &amp; Soal Ini Lagi
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            id="btnGenerate"
+            class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <svg id="btnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <svg id="btnSpinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            <span id="btnText">Buat RPP SMP Sekarang</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- PANEL KANAN: PRATINJAU & AKSI EKSPOR -->
+      <section class="lg:col-span-8 flex flex-col gap-4">
+        <!-- Toolbar Aksi -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">2. Pratinjau RPP SMP/MTs</h2>
+            <p id="previewSubtitle" class="text-xs text-slate-500">Siap dibuat berdasarkan input Anda.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btnCopy"
+              disabled
+              class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              Salin Draf
+            </button>
+            <button
+              type="button"
+              id="btnDownloadDocx"
+              disabled
+              class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-white shadow-sm flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              Unduh .docx (Siap Edit)
+            </button>
+          </div>
+        </div>
+
+        <!-- Toast Notifikasi -->
+        <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg"></div>
+
+        <!-- Area Kertas Pratinjau -->
+        <div id="previewContainer" class="bg-white rounded-2xl paper-preview p-6 sm:p-10 min-h-[540px]">
+          <!-- Empty State -->
+          <div id="emptyState" class="h-full min-h-[420px] flex flex-col items-center justify-center text-center px-6">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-800 mb-1">Belum Ada Draf RPP</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md leading-relaxed">
+              Lengkapi Mata Pelajaran, Materi, dan Nama Guru di panel kiri, lalu klik <strong>"Buat RPP SMP Sekarang"</strong>. Draf lengkap beserta rumus <strong>8 Dimensi, 3 Prinsip, 3 Pengalaman, 4 Kerangka</strong>, Penalaran AI, LKM, Rubrik, dan <strong>10 Soal + Kunci Jawaban</strong> akan muncul di sini.
+            </p>
+          </div>
+
+          <!-- Konten Pratinjau Hasil Generate -->
+          <div id="previewContent" class="hidden space-y-6 text-sm text-slate-800 leading-relaxed"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="no-print py-4 px-4 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">© 2027 Dibuat oleh Tim Kurikulum SMP Negeri 3 Mojolaban</footer>
+
+  <script>
+    // State global untuk menyimpan RPP yang sedang aktif
+    let currentModul = null;
+    const LOGO_KAB = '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';
+    const LOGO_SMP = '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';
+    const LOGO_CAB_FULL = '';
+
+    const PRESET_STORAGE_KEY = 'rpp_smp_preset_v1';
+
+    // Daftar baku Rumus Pembelajaran Mendalam
+    const RUMUS_8_DIMENSI = [
+      "Keimanan dan Ketakwaan kepada Tuhan YME",
+      "Kewargaan",
+      "Penalaran Kritis",
+      "Kreativitas",
+      "Kolaborasi",
+      "Kemandirian",
+      "Kesehatan",
+      "Komunikasi"
+    ];
+
+    const RUMUS_3_PRINSIP = [
+      "Berkesadaran (Mindful Learning)",
+      "Bermakna (Meaningful Learning)",
+      "Menggembirakan (Joyful Learning)"
+    ];
+
+    const RUMUS_3_PENGALAMAN = [
+      "Memahami",
+      "Mengaplikasi",
+      "Merefleksi"
+    ];
+
+    const RUMUS_4_KERANGKA = [
+      "Praktik Pedagogis",
+      "Lingkungan Pembelajaran",
+      "Pemanfaatan Digital",
+      "Kemitraan Pembelajaran"
+    ];
+
+    // Helper: Keamanan HTML XSS escape
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Helper: Hitung estimasi durasi & jumlah pertemuan berdasarkan JP manual
+    function computeJpMeta(jumlahJp, menitPerJp) {
+      const jp = Math.max(1, Number(jumlahJp) || 3);
+      const menit = Math.max(20, Number(menitPerJp) || 40);
+      const totalMenit = jp * menit;
+      const pertemuan = jp >= 6 ? 2 : 1;
+      const awalMenit = Math.max(5, Math.round(totalMenit * 0.12));
+      const tutupMenit = Math.max(5, Math.round(totalMenit * 0.12));
+      const intiMenit = Math.max(20, totalMenit - awalMenit - tutupMenit);
+      return {
+        jp,
+        menit,
+        totalMenit,
+        pertemuan,
+        label: `${jp} JP × ${menit} menit (${totalMenit} menit)`,
+        awalDurasi: `${awalMenit} Menit`,
+        memahamiDurasi: `${Math.round(intiMenit * 0.3)} Menit`,
+        mengaplikasiDurasi: `${Math.round(intiMenit * 0.45)} Menit`,
+        merefleksiDurasi: `${Math.max(1, intiMenit - Math.round(intiMenit * 0.3) - Math.round(intiMenit * 0.45))} Menit`,
+        tutupDurasi: `${tutupMenit} Menit`
+      };
+    }
+
+    function updateJpSummary() {
+      const jp = Number(document.getElementById('jumlahJp').value);
+      const menit = Number(document.getElementById('menitPerJp').value) || 40;
+      const summary = document.getElementById('jpSummary');
+      if (!jp || jp <= 0) {
+        summary.innerHTML = `<span class="text-rose-600 font-medium">Jumlah JP harus lebih dari 0</span><span>-</span>`;
+        return;
+      }
+      const meta = computeJpMeta(jp, menit);
+      summary.innerHTML = `
+        <span>Estimasi: <strong>${meta.jp} JP × ${meta.menit} menit = ${meta.totalMenit} menit</strong></span>
+        <span class="font-medium text-indigo-700">${meta.pertemuan} Pertemuan</span>
+      `;
+    }
+
+    // Simpan & muat preset identitas sekolah SMP ke localStorage
+    function loadSchoolPreset() {
+      try {
+        const raw = localStorage.getItem(PRESET_STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.sekolah) document.getElementById('sekolah').value = p.sekolah;
+        if (p.npsn) document.getElementById('npsn').value = p.npsn;
+        if (p.menitPerJp) document.getElementById('menitPerJp').value = p.menitPerJp;
+        if (p.namaKepsek) document.getElementById('namaKepsek').value = p.namaKepsek;
+        if (p.nipKepsek) document.getElementById('nipKepsek').value = p.nipKepsek;
+        if (p.kotaTanggal) document.getElementById('kotaTanggal').value = p.kotaTanggal;
+      } catch (_) {}
+    }
+
+    function saveSchoolPreset() {
+      try {
+        const preset = {
+          sekolah: document.getElementById('sekolah').value.trim(),
+          npsn: document.getElementById('npsn').value.trim(),
+          menitPerJp: Number(document.getElementById('menitPerJp').value) || 40,
+          namaKepsek: document.getElementById('namaKepsek').value.trim(),
+          nipKepsek: document.getElementById('nipKepsek').value.trim().replace(/^NIP[\s.:]*/i, ''),
+          kotaTanggal: document.getElementById('kotaTanggal').value.trim()
+        };
+        localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify(preset));
+      } catch (_) {}
+    }
+
+    ['sekolah', 'npsn', 'menitPerJp', 'namaKepsek', 'nipKepsek', 'kotaTanggal'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        saveSchoolPreset();
+        updateJpSummary();
+      });
+    });
+    document.getElementById('jumlahJp').addEventListener('input', updateJpSummary);
+    loadSchoolPreset();
+    updateJpSummary();
+
+    // Helper: Tampilkan toast notifikasi tanpa alert()
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Helper: Tampilkan error box informatif
+    function showError(message) {
+      const box = document.getElementById('errorBox');
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function clearError() {
+      const box = document.getElementById('errorBox');
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    // Template RPP bawaan SMP Negeri 3 Mojolaban
+    const BUILTIN_TEMPLATE_HINT = `
+Struktur Template Resmi SMP Negeri 3 Mojolaban:
+- Kop: PEMERINTAH KABUPATEN SUKOHARJO / SMP NEGERI 3 MOJOLABAN (Alamat: Desa Laban, Kec. Mojolaban, Kab. Sukoharjo Telp. (0271) 611073, E-mail: smpn3_mojolaban@yahoo.co.id)
+- Identitas: Nama Sekolah, Mata Pelajaran, Kelas/Fase, Elemen, Materi, Alokasi Waktu
+- Identifikasi: Kesiapan Peserta Didik, Karakteristik Materi, 8 Dimensi Profil Lulusan
+- Desain Pembelajaran: Capaian Pembelajaran, Tujuan Pembelajaran, Topik Pembelajaran, 3 Prinsip Pembelajaran Mendalam, 4 Kerangka Pembelajaran (Praktik Pedagogis, Lingkungan Pembelajaran, Pemanfaatan Digital, Kemitraan Pembelajaran)
+- Kegiatan Pembelajaran: Kegiatan Awal, Kegiatan Inti (3 Pengalaman Belajar: Memahami, Mengaplikasi, Merefleksi), Kegiatan Penutup
+- Asesmen: Awal, Proses, Akhir
+- Lampiran: Lembar Kerja Murid (LKM), Rubrik Diskusi, Penalaran AI Mendalam, dan 10 Contoh Soal HOTS beserta Kunci Jawaban & Pembahasan
+`;
+
+    // Kamus Sintaks resmi berdasarkan Model Pembelajaran
+    const MODEL_SYNTAX_MAP = {
+      "Discovery Guided Learning": {
+        awal: "Stimulation (Stimulasi / Pemberian Rangsangan)",
+        memahami: "Problem Statement (Identifikasi Masalah) & Data Collection (Pengumpulan Data)",
+        mengaplikasi: "Data Processing (Pengolahan Data) & Verification (Pembuktian)",
+        merefleksi: "Generalization (Menarik Kesimpulan)"
+      },
+      "Problem Based Learning (PBL)": {
+        awal: "Orientasi peserta didik pada masalah",
+        memahami: "Mengorganisasikan peserta didik untuk belajar & Membimbing penyelidikan individu/kelompok",
+        mengaplikasi: "Mengembangkan dan menyajikan hasil karya",
+        merefleksi: "Menganalisis dan mengevaluasi proses pemecahan masalah"
+      },
+      "Project Based Learning (PjBL)": {
+        awal: "Pertanyaan mendasar (Start with the Essential Question)",
+        memahami: "Mendesain perencanaan proyek & Menyusun jadwal pelaksanaan",
+        mengaplikasi: "Memonitor peserta didik dan kemajuan proyek & Menguji hasil",
+        merefleksi: "Mengevaluasi pengalaman belajar dan produk proyek"
+      },
+      "Inquiry Learning": {
+        awal: "Orientasi dan merumuskan masalah",
+        memahami: "Merumuskan hipotesis & Mengumpulkan data",
+        mengaplikasi: "Menguji hipotesis berdasarkan data dan bukti",
+        merefleksi: "Merumuskan kesimpulan dan refleksi proses inkuiri"
+      },
+      "Cooperative Learning": {
+        awal: "Menyampaikan tujuan dan memotivasi siswa",
+        memahami: "Menyajikan informasi & Mengorganisasikan siswa ke dalam kelompok belajar",
+        mengaplikasi: "Membimbing kelompok bekerja dan belajar & Evaluasi",
+        merefleksi: "Memberikan penghargaan dan refleksi kerja sama kelompok"
+      }
+    };
+
+    // Pemanggilan Gemini API dengan rumus lengkap + penalaran AI mendalam + 10 soal
+    async function generateModulWithGemini(input, meta, revisi) {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const model = document.getElementById('aiModel').value.trim() || 'gemini-3-flash-preview';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const syntax = MODEL_SYNTAX_MAP[input.modelPembelajaran] || MODEL_SYNTAX_MAP["Discovery Guided Learning"];
+
+      const prompt = `Anda adalah pakar kurikulum SMP/MTs di Indonesia.
+Susun RPP (Rencana Pelaksanaan Pembelajaran) jenjang SMP/MTs Fase D yang sesuai dengan struktur template resmi SMP Negeri 3 Mojolaban dan **Rumus Pembelajaran Mendalam**:
+1. **8 Dimensi Profil Lulusan** (pilih yang paling relevan, dan jelaskan keterkaitannya): ${RUMUS_8_DIMENSI.join(', ')}.
+2. **3 Prinsip Pembelajaran Mendalam** (wajib diuraikan penerapannya di kelas): ${RUMUS_3_PRINSIP.join(', ')}.
+3. **3 Pengalaman Belajar** (wajib menjadi struktur inti langkah pembelajaran): ${RUMUS_3_PENGALAMAN.join(', ')}.
+4. **4 Kerangka Pembelajaran** (wajib diisi lengkap): ${RUMUS_4_KERANGKA.join(', ')}.
+
+Data RPP:
+- Satuan Pendidikan: ${input.sekolah} (NPSN: ${input.npsn || '-'})
+- Mata Pelajaran: ${input.mapel}
+- Kelas: ${input.jenjang} (Fase D)
+- Materi / Topik Pokok: ${input.materi}
+- Alokasi Waktu: ${meta.label} (${meta.pertemuan} pertemuan)
+- Guru Penyusun: ${input.namaGuru}
+- Model Pembelajaran: ${input.modelPembelajaran}
+- Strategi Pembelajaran: ${input.strategiPembelajaran}
+- Metode Pembelajaran: ${input.metodePembelajaran}
+${input.teknikPembelajaran ? `- Teknik Pembelajaran: ${input.teknikPembelajaran} (terapkan secara nyata dalam langkah kegiatan inti)\n` : ''}
+WAJIB sesuaikan urutan langkah pembelajaran dengan sintaks model "${input.modelPembelajaran}":
+- Kegiatan Awal: ${syntax.awal}
+- Inti (Memahami): ${syntax.memahami}
+- Inti (Mengaplikasi): ${syntax.mengaplikasi}
+- Inti (Merefleksi): ${syntax.merefleksi}
+
+${BUILTIN_TEMPLATE_HINT}
+WAJIB buat **tepat 10 Contoh Soal HOTS bermuatan STEM** (nomor 1-10; 6 Pilihan Ganda dan 4 Uraian; level kognitif C4-C6; setiap soal memakai stimulus nyata berisi data atau angka dan mengintegrasikan minimal dua unsur Sains, Teknologi, Rekayasa, Matematika; sertakan satu soal merancang solusi, sesuai materi "${input.materi}" dan konteks nyata siswa SMP), lengkap dengan:
+- bentuk ("Pilihan Ganda" atau "Uraian"),
+- level beserta unsur STEM-nya (mis. "C4 - Menganalisis | STEM: Sains, Matematika"),
+- pertanyaan,
+- opsi (array 4 opsi A-D jika Pilihan Ganda, atau array kosong [] jika Uraian),
+- kunciJawaban,
+- pembahasan (langkah logis yang jelas).`;
+
+      const fokus = document.getElementById('fokus').value.trim();
+      const nalar = `
+Bernalarlah SANGAT MENDALAM sebelum menjawab:
+- Petakan prasyarat konsep yang sering hilang dan kemungkinan miskonsepsi spesifik siswa SMP pada materi "${input.materi}".
+- Pastikan setiap Tujuan Pembelajaran, 3 Pengalaman Belajar, 4 Kerangka Pembelajaran, Asesmen, dan 10 Contoh Soal saling selaras (constructive alignment).
+- Naikkan tuntutan berpikir secara bertahap (Memahami -> Mengaplikasi -> Merefleksi).
+- Pastikan total durasi tepat ${meta.totalMenit} menit.
+- Isi "penalaranAI" secara mendalam dan konkret (alasanDesain, prasyarat, miskonsepsi, pertanyaanPendalaman, pengembanganLanjutan) yang langsung bisa dipakai guru.${fokus ? '\nArahan khusus guru: ' + fokus : ''}`;
+      const tinjau = revisi ? `
+Berikut draf RPP sebelumnya. Kritisi secara jujur bagian yang masih generik, dangkal, atau kurang selaras dengan 8 Dimensi, 3 Prinsip, 3 Pengalaman, 4 Kerangka, serta 10 contoh soal. Lalu kembalikan RPP LENGKAP yang jauh lebih tajam, konkret, dengan contoh/angka/kasus nyata:
+${JSON.stringify(revisi)}` : '';
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt + nalar + tinjau }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              elemen: { type: "STRING" },
+              kesiapanPesertaDidik: { type: "ARRAY", items: { type: "STRING" } },
+              karakteristikMateri: { type: "STRING" },
+              dimensiProfilLulusan: { type: "ARRAY", items: { type: "STRING" } },
+              penjelasan8Dimensi: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    dimensi: { type: "STRING" },
+                    relevan: { type: "BOOLEAN" },
+                    indikator: { type: "STRING" }
+                  }
+                }
+              },
+              prinsipPembelajaranMendalam: {
+                type: "OBJECT",
+                properties: {
+                  berkesadaran: { type: "STRING" },
+                  bermakna: { type: "STRING" },
+                  menggembirakan: { type: "STRING" }
+                }
+              },
+              capaianPembelajaran: { type: "STRING" },
+              tujuanPembelajaran: { type: "ARRAY", items: { type: "STRING" } },
+              pertanyaanPemantik: { type: "ARRAY", items: { type: "STRING" } },
+              praktikPedagogis: { type: "STRING" },
+              lingkunganPembelajaran: { type: "STRING" },
+              pemanfaatanDigital: { type: "STRING" },
+              kemitraanPembelajaran: { type: "STRING" },
+              lintasDisiplin: { type: "STRING" },
+              diferensiasi: { type: "STRING" },
+              kegiatanAwal: { type: "OBJECT", properties: { durasi: { type: "STRING" }, langkah: { type: "ARRAY", items: { type: "STRING" } } } },
+              kegiatanInti: {
+                type: "OBJECT",
+                properties: {
+                  memahami: { type: "OBJECT", properties: { durasi: { type: "STRING" }, langkah: { type: "ARRAY", items: { type: "STRING" } } } },
+                  mengaplikasi: { type: "OBJECT", properties: { durasi: { type: "STRING" }, langkah: { type: "ARRAY", items: { type: "STRING" } } } },
+                  merefleksi: { type: "OBJECT", properties: { durasi: { type: "STRING" }, langkah: { type: "ARRAY", items: { type: "STRING" } } } }
+                }
+              },
+              kegiatanPenutup: { type: "OBJECT", properties: { durasi: { type: "STRING" }, langkah: { type: "ARRAY", items: { type: "STRING" } } } },
+              asesmen: { type: "OBJECT", properties: { awal: { type: "STRING" }, proses: { type: "STRING" }, akhir: { type: "STRING" } } },
+              rubrik: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    kriteria: { type: "STRING" },
+                    sangatBaik: { type: "STRING" },
+                    baik: { type: "STRING" },
+                    cukup: { type: "STRING" }
+                  }
+                }
+              },
+              lkpd: {
+                type: "OBJECT",
+                properties: {
+                  judul: { type: "STRING" },
+                  petunjuk: { type: "ARRAY", items: { type: "STRING" } },
+                  aktivitas: { type: "ARRAY", items: { type: "STRING" } }
+                }
+              },
+              contohSoal: {
+                type: "ARRAY",
+                minItems: 10,
+                maxItems: 10,
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    nomor: { type: "INTEGER" },
+                    bentuk: { type: "STRING" },
+                    level: { type: "STRING" },
+                    pertanyaan: { type: "STRING" },
+                    opsi: { type: "ARRAY", items: { type: "STRING" } },
+                    kunciJawaban: { type: "STRING" },
+                    pembahasan: { type: "STRING" }
+                  }
+                }
+              },
+              penalaranAI: {
+                type: "OBJECT",
+                properties: {
+                  alasanDesain: { type: "STRING" },
+                  prasyarat: { type: "ARRAY", items: { type: "STRING" } },
+                  miskonsepsi: { type: "ARRAY", items: { type: "STRING" } },
+                  pertanyaanPendalaman: { type: "ARRAY", items: { type: "STRING" } },
+                  pengembanganLanjutan: { type: "ARRAY", items: { type: "STRING" } }
+                }
+              }
+            },
+            required: [
+              'tujuanPembelajaran',
+              'prinsipPembelajaranMendalam',
+              'kemitraanPembelajaran',
+              'kegiatanAwal',
+              'kegiatanInti',
+              'kegiatanPenutup',
+              'asesmen',
+              'rubrik',
+              'lkpd',
+              'contohSoal',
+              'penalaranAI'
+            ]
+          }
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            const e = new Error(`HTTP ${response.status}`);
+            e.tetap = response.status < 500 && response.status !== 429;
+            throw e;
+          }
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Respons AI kosong');
+          return JSON.parse(text);
+        } catch (err) {
+          if (!err.tetap && attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    // Fallback lokal SMP yang lengkap dengan 8 dimensi, 3 prinsip, 3 pengalaman, 4 kerangka, penalaran AI, dan 10 contoh soal + kunci
+    function buildFallbackModul(input, meta) {
+      const syntax = MODEL_SYNTAX_MAP[input.modelPembelajaran] || MODEL_SYNTAX_MAP["Discovery Guided Learning"];
+      const penjelasan8Dimensi = [
+        { dimensi: "Keimanan dan Ketakwaan kepada Tuhan YME", relevan: false, indikator: "Menjunjung kejujuran dan integritas dalam berhitung/menganalisis data." },
+        { dimensi: "Kewargaan", relevan: false, indikator: "Menyadari dampak keputusan berbasis data pada lingkungan sekitar." },
+        { dimensi: "Penalaran Kritis", relevan: true, indikator: `Menganalisis masalah nyata terkait ${input.materi} secara logis dan berbasis bukti.` },
+        { dimensi: "Kreativitas", relevan: true, indikator: `Menemukan alternatif strategi penyelesaian ${input.materi}.` },
+        { dimensi: "Kolaborasi", relevan: true, indikator: "Bekerja sama dalam kelompok diskusi secara adil dan saling menghargai." },
+        { dimensi: "Kemandirian", relevan: true, indikator: "Menyelesaikan latihan mandiri dan merefleksikan kesalahan diri." },
+        { dimensi: "Kesehatan", relevan: false, indikator: "Mengatur waktu dan fokus belajar secara seimbang." },
+        { dimensi: "Komunikasi", relevan: true, indikator: "Menyajikan argumen dan simpulan dengan bahasa yang jelas." }
+      ];
+
+      return {
+        elemen: `Fase D — ${input.mapel}`,
+        kesiapanPesertaDidik: [
+          `Peserta didik ${input.jenjang} telah mengenal dasar-dasar ${input.materi}.`,
+          "Sebagian murid perlu pendampingan visual/contoh bertahap untuk penalaran."
+        ],
+        karakteristikMateri: `Topik "${input.materi}" bersifat esensial dan aplikatif (${meta.pertemuan} pertemuan, ${meta.label}).`,
+        dimensiProfilLulusan: ["Penalaran Kritis", "Kreativitas", "Kolaborasi", "Kemandirian", "Komunikasi"],
+        penjelasan8Dimensi,
+        prinsipPembelajaranMendalam: {
+          berkesadaran: `Peserta didik diajak menyadari tujuan belajar ${input.materi}, memantau pemahaman sendiri, dan mengenali miskonsepsi sejak awal.`,
+          bermakna: `Konsep ${input.materi} dihubungkan langsung dengan situasi nyata di rumah, kantin sekolah, dan pasar sekitar Mojolaban.`,
+          menggembirakan: `Aktivitas belajar dikemas melalui tantangan kelompok, permainan peran singkat, dan umpan balik positif yang membangun rasa percaya diri.`
+        },
+        capaianPembelajaran: `Peserta didik Fase D mampu memahami, memodelkan, dan bernalar atas masalah terkait ${input.materi}.`,
+        tujuanPembelajaran: [
+          `Menjelaskan konsep inti ${input.materi} dengan tepat.`,
+          `Menerapkan strategi pemecahan masalah ${input.materi} pada konteks nyata.`,
+          `Menyajikan dan mengevaluasi hasil diskusi kelompok secara komunikatif.`
+        ],
+        pertanyaanPemantik: [
+          `Bagaimana ${input.materi} muncul dalam keputusan sehari-hari di sekitar kita?`,
+          `Strategi mana yang paling efisien untuk menyelesaikan kasus ${input.materi}?`
+        ],
+        praktikPedagogis: `Model: ${input.modelPembelajaran} | Strategi: ${input.strategiPembelajaran} | Metode: ${input.metodePembelajaran}.`,
+        lingkunganPembelajaran: "Kelas SMP interaktif, inklusif, aman untuk bertanya, dan mendorong argumen berbasis bukti.",
+        pemanfaatanDigital: "Slide pemantik visual, kuis formatif singkat (Quizizz/Google Form), dan lembar refleksi digital.",
+        kemitraanPembelajaran: "Kolaborasi antarteman sebaya dalam kelompok heterogen, umpan balik guru, serta keterlibatan orang tua pada tugas observasi sederhana di rumah.",
+        lintasDisiplin: "Bahasa Indonesia (literasi teks informasi), PPKn (tanggung jawab & etika).",
+        diferensiasi: "Konten: ringkasan konsep & kartu kasus. Proses: pendampingan bertingkat. Produk: poster, tabel analisis, atau presentasi singkat.",
+        kegiatanAwal: {
+          durasi: meta.awalDurasi,
+          langkah: [
+            "Salam, doa, presensi, dan pengkondisian kelas.",
+            `Apersepsi & pertanyaan pemantik tentang ${input.materi}.`,
+            `Sintaks [${syntax.awal}]: Guru menyajikan stimulus/pengantar terkait ${input.materi} dan menyampaikan tujuan belajar untuk alokasi ${meta.label}.`
+          ]
+        },
+        kegiatanInti: {
+          memahami: {
+            durasi: meta.memahamiDurasi,
+            langkah: [
+              `Sintaks [${syntax.memahami}]: Peserta didik mengeksplorasi konsep ${input.materi} melalui ${input.metodePembelajaran} (Berkesadaran & Bermakna).`,
+              "Mencatat kata kunci, merumuskan pertanyaan/masalah, dan mengumpulkan informasi relevan."
+            ]
+          },
+          mengaplikasi: {
+            durasi: meta.mengaplikasiDurasi,
+            langkah: [
+              `Sintaks [${syntax.mengaplikasi}]: Dengan strategi ${input.strategiPembelajaran}, kelompok menyelesaikan studi kasus/proyek terkait ${input.materi} (Menggembirakan & Bermakna).`,
+              meta.pertemuan > 1
+                ? "Pertemuan 1–2: Presentasi bertahap dan saling memberi tanggapan antarkelompok."
+                : "Presentasi hasil kerja kelompok dan saling memberi tanggapan konstruktif."
+            ]
+          },
+          merefleksi: {
+            durasi: meta.merefleksiDurasi,
+            langkah: [
+              `Sintaks [${syntax.merefleksi}]: Guru dan peserta didik menyimpulkan konsep inti serta mengevaluasi proses belajar ${input.materi} (Berkesadaran).`,
+              "Menuliskan 1 konsep paling dipahami dan 1 bagian yang masih perlu dilatihkan."
+            ]
+          }
+        },
+        kegiatanPenutup: {
+          durasi: meta.tutupDurasi,
+          langkah: [
+            "Simpulan bersama dan umpan balik guru.",
+            "Informasi asesmen/tindak lanjut dan doa penutup."
+          ]
+        },
+        asesmen: {
+          awal: "Tanya jawab pemantik / kuis diagnostik singkat.",
+          proses: "Observasi keaktifan diskusi, ketepatan argumen, dan kerja sama.",
+          akhir: "Tes penalaran 10 soal (Pilihan Ganda/Uraian), produk LKPD, dan refleksi diri."
+        },
+        rubrik: [
+          { kriteria: "Pemahaman Konsep", sangatBaik: "Tepat, lengkap, dan terkoneksi lintas konteks.", baik: "Tepat dengan sedikit kekurangan istilah.", cukup: "Masih memerlukan bantuan." },
+          { kriteria: "Penalaran Kritis (HOTS)", sangatBaik: "Analisis logis & bukti kuat.", baik: "Analisis cukup logis.", cukup: "Baru pada informasi tersurat." },
+          { kriteria: "Kolaborasi", sangatBaik: "Aktif & suportif.", baik: "Kooperatif.", cukup: "Perlu dorongan." }
+        ],
+        lkpd: {
+          judul: `LKPD SMP — ${input.materi} (${input.jenjang})`,
+          petunjuk: ["Baca stimulus dengan teliti.", "Diskusikan bersama kelompok.", "Tulis alasan pada setiap jawaban."],
+          aktivitas: [
+            `Identifikasi konsep utama ${input.materi} dari stimulus.`,
+            `Analisis Kasus: Evaluasi 3 pernyataan terkait ${input.materi} (Benar/Salah) dan sertakan alasannya secara logis.`,
+            `Susun simpulan aplikatif untuk kehidupan sehari-hari.`
+          ]
+        },
+        contohSoal: [
+          ['C4 - Menganalisis', 'Sains, Matematika', 'Kumpulkan data tiga kondisi berbeda, sajikan dalam tabel, lalu analisis pola yang muncul.'],
+          ['C4 - Menganalisis', 'Matematika, Teknologi', 'Olah data dengan kalkulator atau spreadsheet. Data mana yang menyimpang dan apa dugaan penyebabnya?'],
+          ['C5 - Mengevaluasi', 'Sains, Matematika', 'Seorang siswa menarik kesimpulan hanya dari satu data. Nilailah kesimpulan itu dan berikan bukti.'],
+          ['C6 - Mencipta', 'Rekayasa, Sains', 'Rancang alat atau model sederhana dari bahan bekas untuk mengatasi satu masalah. Jelaskan cara kerjanya.'],
+          ['C5 - Mengevaluasi', 'Rekayasa, Matematika', 'Bandingkan dua rancangan solusi berdasarkan biaya, waktu, dan ketepatan. Pilih satu dan beri alasan.'],
+          ['C4 - Menganalisis', 'Teknologi, Sains', 'Analisis bagaimana sebuah teknologi di rumah atau sekolah memanfaatkan konsep ini.'],
+          ['C5 - Mengevaluasi', 'Teknologi, Matematika', 'Periksa satu klaim berangka dari media digital. Apakah klaim itu dapat dipercaya?'],
+          ['C6 - Mencipta', 'Sains, Teknologi', 'Susun rancangan percobaan untuk menguji dugaanmu, lengkap dengan variabel dan cara mengukurnya.'],
+          ['C4 - Menganalisis', 'Matematika, Rekayasa', 'Jika salah satu ukuran pada rancanganmu digandakan, analisis dampaknya terhadap hasil.'],
+          ['C6 - Mencipta', 'Sains, Teknologi, Rekayasa, Matematika', 'Usulkan proyek kecil untuk lingkungan sekolah, beserta data awal, rancangan, anggaran, dan ukuran keberhasilan.']
+        ].map(([level, stem, tugas], idx) => ({
+          nomor: idx + 1,
+          bentuk: 'Uraian',
+          level: `${level} | STEM: ${stem}`,
+          pertanyaan: `Dalam konteks materi ${input.materi}: ${tugas}`,
+          opsi: [],
+          kunciJawaban: 'Jawaban terbuka; nilai berdasarkan ketepatan konsep, data, dan alasan.',
+          pembahasan: 'Cek apakah siswa memakai konsep dengan benar, mendukung jawaban dengan data, dan menjelaskan hubungan antarunsur STEM.'
+        })),
+        penalaranAI: {
+          alasanDesain: `Model ${input.modelPembelajaran} dipilih agar siswa tidak sekadar menghafal rumus ${input.materi}, melainkan membangun konsep melalui 3 Pengalaman Belajar (Memahami → Mengaplikasi → Merefleksi) dalam alokasi ${meta.label}.`,
+          prasyarat: [
+            `Pemahaman konsep dasar yang mendukung ${input.materi}.`,
+            "Kemampuan membaca informasi tersurat dan tersirat dari teks/stimulus."
+          ],
+          miskonsepsi: [
+            `Siswa sering langsung mengerjakan tanpa memahami konteks inti ${input.materi}.`,
+            "Siswa cenderung lupa memverifikasi kewajaran hasil akhir terhadap situasi nyata."
+          ],
+          pertanyaanPendalaman: [
+            `Jika salah satu syarat pada kasus ${input.materi} diubah, bagian mana dari simpulanmu yang ikut berubah?`,
+            "Adakah cara lain yang lebih singkat dan tetap akurat untuk menyelesaikan masalah ini?"
+          ],
+          pengembanganLanjutan: [
+            "Proyek mini survei/observasi sederhana di lingkungan sekitar sekolah.",
+            "Tantangan soal terbuka (open-ended) bagi peserta didik yang telah tuntas."
+          ]
+        }
+      };
+    }
+
+    function bagianNalar(n) {
+      return [
+        ['Alasan Desain Pembelajaran', [n?.alasanDesain]],
+        ['Prasyarat Konsep', n?.prasyarat],
+        ['Antisipasi Miskonsepsi Siswa', n?.miskonsepsi],
+        ['Pertanyaan Pendalaman (HOTS)', n?.pertanyaanPendalaman],
+        ['Pengembangan Lanjutan', n?.pengembanganLanjutan]
+      ].map(([j, v]) => [j, [].concat(v || []).filter(Boolean)]).filter(([, v]) => v.length);
+    }
+
+    // Render pratinjau HTML
+    function renderPreview(input, data, meta) {
+      const container = document.getElementById('previewContent');
+      const nipGuruDisplay = input.nipGuru.trim() ? `NIP ${input.nipGuru.trim()}` : '-';
+      const nipKepsekDisplay = input.nipKepsek.trim() ? `NIP ${input.nipKepsek.trim()}` : '-';
+      const logoSrc = (typeof LOGO_KAB === 'string' && LOGO_KAB.length > 500 && !LOGO_KAB.includes('事实')) ? LOGO_KAB : '';
+      const dimensiSet = new Set((data.dimensiProfilLulusan || []).map(x => String(x).toLowerCase()));
+      const p = data.prinsipPembelajaranMendalam || {};
+      const teknik = input.teknikPembelajaran;
+      if (teknik && !String(data.praktikPedagogis || '').includes(`Teknik: ${teknik}`)) {
+        data.praktikPedagogis = `${data.praktikPedagogis || ''} | Teknik: ${teknik}`;
+      }
+      const soalList = Array.isArray(data.contohSoal) ? data.contohSoal : [];
+
+      const dimensiGrid = (data.penjelasan8Dimensi && data.penjelasan8Dimensi.length === 8)
+        ? data.penjelasan8Dimensi.map(d => `
+            <div class="rounded-lg border px-2.5 py-1.5 text-[11px] ${d.relevan ? 'bg-indigo-50/70 border-indigo-200 text-indigo-900' : 'bg-slate-50 border-slate-200 text-slate-600'}">
+              <div class="font-semibold">${d.relevan ? '☑' : '☐'} ${escapeHtml(d.dimensi)}</div>
+              <div class="text-[10px] opacity-90 mt-0.5">${escapeHtml(d.indikator || '')}</div>
+            </div>
+          `).join('')
+        : RUMUS_8_DIMENSI.map(dim => {
+            const aktif = [...dimensiSet].some(s => dim.toLowerCase().includes(s) || s.includes(dim.toLowerCase().split(' ')[0]));
+            return `<div class="rounded-lg border px-2.5 py-1.5 text-[11px] ${aktif ? 'bg-indigo-50 border-indigo-200 text-indigo-900 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-600'}">${aktif ? '☑' : '☐'} ${escapeHtml(dim)}</div>`;
+          }).join('');
+
+      container.innerHTML = `
+        <div class="flex items-center gap-3 border-b-2 border-slate-900 pb-3">
+          <img src="data:image/png;base64,${LOGO_KAB}" alt="Logo Kabupaten Sukoharjo" class="w-12 sm:w-16 shrink-0">
+          <div class="flex-1 min-w-0 text-center">
+            <div class="text-xs font-semibold tracking-wider uppercase text-slate-700">PEMERINTAH KABUPATEN SUKOHARJO</div>
+            <div class="text-base sm:text-lg font-bold tracking-wide uppercase text-slate-900">${escapeHtml(input.sekolah)}</div>
+            <div class="text-[11px] text-slate-500">Alamat: Desa Laban, Kec. Mojolaban, Kab. Sukoharjo Telp. (0271) 611073 • E-mail: smpn3_mojolaban@yahoo.co.id</div>
+          </div>
+          <img src="data:image/jpeg;base64,${LOGO_SMP}" alt="Logo SMP Negeri 3 Mojolaban" class="w-12 sm:w-16 shrink-0">
+        </div>
+        <div class="text-center"><h2 class="text-sm sm:text-base font-bold uppercase tracking-tight text-indigo-800 mt-2">RENCANA PEMBELAJARAN MENDALAM (RPM)</h2></div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">A. Identitas RPP</h3>
+          <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300">
+            <tbody>
+              <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50 w-1/3">Satuan Pendidikan</td><td class="py-1.5 px-3">${escapeHtml(input.sekolah)}</td></tr>
+              <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50">Mata Pelajaran</td><td class="py-1.5 px-3">${escapeHtml(input.mapel)}</td></tr>
+              <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50">Kelas / Fase</td><td class="py-1.5 px-3">${escapeHtml(input.jenjang)} / Fase D</td></tr>
+              <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50">Materi Pokok</td><td class="py-1.5 px-3">${escapeHtml(input.materi)}</td></tr>
+              <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50">Alokasi Waktu</td><td class="py-1.5 px-3">${escapeHtml(meta.label)} (${meta.pertemuan} Pertemuan)</td></tr>
+              <tr><td class="py-1.5 px-3 font-semibold bg-slate-50">Penyusun</td><td class="py-1.5 px-3">${escapeHtml(input.namaGuru)} • ${escapeHtml(nipGuruDisplay)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">B. Rumus Pembelajaran Mendalam &amp; Desain Pembelajaran</h3>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <p class="font-semibold text-slate-800 mb-1.5">1. Dimensi Profil Lulusan:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${dimensiGrid}</div>
+            </div>
+
+            <div>
+              <p class="font-semibold text-slate-800 mb-1.5">2. Prinsip Pembelajaran Mendalam:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="rounded-lg bg-emerald-50/70 border border-emerald-200 p-2.5 text-xs">
+                  <div class="font-bold text-emerald-800 mb-0.5">Berkesadaran</div>
+                  <p class="text-slate-700">${escapeHtml(p.berkesadaran || 'Siswa sadar tujuan belajar dan memantau pemahamannya.')}</p>
+                </div>
+                <div class="rounded-lg bg-sky-50/70 border border-sky-200 p-2.5 text-xs">
+                  <div class="font-bold text-sky-800 mb-0.5">Bermakna</div>
+                  <p class="text-slate-700">${escapeHtml(p.bermakna || 'Materi dikaitkan dengan kehidupan nyata siswa.')}</p>
+                </div>
+                <div class="rounded-lg bg-amber-50/70 border border-amber-200 p-2.5 text-xs">
+                  <div class="font-bold text-amber-800 mb-0.5">Menggembirakan</div>
+                  <p class="text-slate-700">${escapeHtml(p.menggembirakan || 'Aktivitas menantang, kolaboratif, dan menyenangkan.')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-semibold text-slate-800 mb-1">3. Kerangka Pembelajaran:</p>
+              <table class="w-full text-xs border-collapse border border-slate-300">
+                <tbody>
+                  <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50 w-1/3">Praktik Pedagogis</td><td class="py-1.5 px-3">${escapeHtml(data.praktikPedagogis || `${input.modelPembelajaran} • ${input.strategiPembelajaran} • ${input.metodePembelajaran}`)}</td></tr>
+                  <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50">Lingkungan Pembelajaran</td><td class="py-1.5 px-3">${escapeHtml(data.lingkunganPembelajaran || '')}</td></tr>
+                  <tr class="border-b border-slate-200"><td class="py-1.5 px-3 font-semibold bg-slate-50">Pemanfaatan Digital</td><td class="py-1.5 px-3">${escapeHtml(data.pemanfaatanDigital || '')}</td></tr>
+                  <tr><td class="py-1.5 px-3 font-semibold bg-slate-50">Kemitraan Pembelajaran</td><td class="py-1.5 px-3">${escapeHtml(data.kemitraanPembelajaran || 'Kolaborasi antarteman sebaya, guru, dan orang tua.')}</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p><strong>Capaian Pembelajaran:</strong> ${escapeHtml(data.capaianPembelajaran || '')}</p>
+            <div><strong>Tujuan Pembelajaran:</strong><ol class="list-decimal pl-5 mt-1 space-y-0.5">${(data.tujuanPembelajaran || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol></div>
+            <div><strong>Pertanyaan Pemantik:</strong><ul class="list-disc pl-5 mt-1 space-y-0.5">${(data.pertanyaanPemantik || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+            <p><strong>Diferensiasi (Konten/Proses/Produk):</strong> ${escapeHtml(data.diferensiasi || '')}</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">C. Langkah-Langkah Pembelajaran (3 Pengalaman Belajar)</h3>
+          <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300">
+            <thead>
+              <tr class="bg-indigo-50 text-indigo-900">
+                <th class="border border-slate-300 px-3 py-2 text-left w-1/4">Tahap</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Kegiatan Pembelajaran</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="border border-slate-300 px-3 py-2 font-semibold bg-slate-50">Awal (${escapeHtml(data.kegiatanAwal?.durasi || meta.awalDurasi)})</td><td class="border border-slate-300 px-3 py-2"><ul class="list-disc pl-4 space-y-1">${(data.kegiatanAwal?.langkah || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></td></tr>
+              <tr><td class="border border-slate-300 px-3 py-2 font-semibold bg-indigo-50/50 text-indigo-900">Inti 1: Memahami (${escapeHtml(data.kegiatanInti?.memahami?.durasi || meta.memahamiDurasi)})</td><td class="border border-slate-300 px-3 py-2"><ul class="list-disc pl-4 space-y-1">${(data.kegiatanInti?.memahami?.langkah || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></td></tr>
+              <tr><td class="border border-slate-300 px-3 py-2 font-semibold bg-indigo-50/50 text-indigo-900">Inti 2: Mengaplikasi (${escapeHtml(data.kegiatanInti?.mengaplikasi?.durasi || meta.mengaplikasiDurasi)})</td><td class="border border-slate-300 px-3 py-2"><ul class="list-disc pl-4 space-y-1">${(data.kegiatanInti?.mengaplikasi?.langkah || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></td></tr>
+              <tr><td class="border border-slate-300 px-3 py-2 font-semibold bg-indigo-50/50 text-indigo-900">Inti 3: Merefleksi (${escapeHtml(data.kegiatanInti?.merefleksi?.durasi || meta.merefleksiDurasi)})</td><td class="border border-slate-300 px-3 py-2"><ul class="list-disc pl-4 space-y-1">${(data.kegiatanInti?.merefleksi?.langkah || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></td></tr>
+              <tr><td class="border border-slate-300 px-3 py-2 font-semibold bg-slate-50">Penutup (${escapeHtml(data.kegiatanPenutup?.durasi || meta.tutupDurasi)})</td><td class="border border-slate-300 px-3 py-2"><ul class="list-disc pl-4 space-y-1">${(data.kegiatanPenutup?.langkah || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">D. Asesmen &amp; Rubrik</h3>
+          <p class="text-xs sm:text-sm mb-2"><strong>Awal:</strong> ${escapeHtml(data.asesmen?.awal || '')} • <strong>Proses:</strong> ${escapeHtml(data.asesmen?.proses || '')} • <strong>Akhir:</strong> ${escapeHtml(data.asesmen?.akhir || '')}</p>
+          <table class="w-full text-xs border-collapse border border-slate-300">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="border border-slate-300 px-2.5 py-1.5 text-left">Kriteria</th>
+                <th class="border border-slate-300 px-2.5 py-1.5 text-left">Sangat Baik (4)</th>
+                <th class="border border-slate-300 px-2.5 py-1.5 text-left">Baik (3)</th>
+                <th class="border border-slate-300 px-2.5 py-1.5 text-left">Cukup (2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(data.rubrik || []).map(r => `
+                <tr>
+                  <td class="border border-slate-300 px-2.5 py-1.5 font-semibold">${escapeHtml(r.kriteria)}</td>
+                  <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(r.sangatBaik)}</td>
+                  <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(r.baik)}</td>
+                  <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(r.cukup)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-4 grid grid-cols-2 gap-8 text-xs sm:text-sm">
+          <div>
+            <p class="mb-1">Mengetahui,</p>
+            <p>Kepala ${escapeHtml(input.sekolah)}</p>
+            <div class="h-14"></div>
+            <p class="font-bold underline">${escapeHtml(input.namaKepsek)}</p>
+            <p class="text-xs text-slate-600">${escapeHtml(nipKepsekDisplay)}</p>
+          </div>
+          <div>
+            <p class="mb-1">${escapeHtml(input.kotaTanggal)}</p>
+            <p>Guru Mata Pelajaran</p>
+            <div class="h-14"></div>
+            <p class="font-bold underline">${escapeHtml(input.namaGuru)}</p>
+            <p class="text-xs text-slate-600">${escapeHtml(nipGuruDisplay)}</p>
+          </div>
+        </div>
+
+        <div class="border-t-2 border-dashed border-slate-300 pt-5 mt-6">
+          <div class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-bold uppercase tracking-wider mb-2 border border-amber-200">
+            Lampiran LKM (Halaman Baru di .docx)
+          </div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">${escapeHtml(data.lkpd?.judul || 'LEMBAR KERJA MURID (LKM)')}</h3>
+          <div class="text-xs sm:text-sm space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <ul class="list-disc pl-5 space-y-0.5">${(data.lkpd?.petunjuk || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+            <ol class="list-decimal pl-5 space-y-1.5 pt-1">${(data.lkpd?.aktivitas || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>
+          </div>
+        </div>
+
+        ${soalList.length ? `
+          <div class="border-t-2 border-dashed border-slate-300 pt-5 mt-6 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[10px] font-bold uppercase tracking-wider border border-indigo-200">
+                Lampiran 10 Contoh Soal &amp; Kunci Jawaban
+              </div>
+              <span class="text-[11px] text-slate-500">HOTS • C3–C5</span>
+            </div>
+            <div class="space-y-3">
+              ${soalList.map((s, idx) => `
+                <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900">Soal ${escapeHtml(s.nomor || idx + 1)} (${escapeHtml(s.bentuk || 'Soal')})</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(s.level || 'HOTS')}</span>
+                  </div>
+                  <p class="text-slate-800">${escapeHtml(s.pertanyaan || '')}</p>
+                  ${Array.isArray(s.opsi) && s.opsi.length ? `<ul class="pl-4 space-y-0.5 text-slate-700">${s.opsi.map(o => `<li>${escapeHtml(o)}</li>`).join('')}</ul>` : ''}
+                  <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs mt-1">
+                    <div class="font-bold text-emerald-800">Kunci Jawaban: ${escapeHtml(s.kunciJawaban || '-')}</div>
+                    <div class="text-emerald-900/90 mt-0.5"><strong>Pembahasan:</strong> ${escapeHtml(s.pembahasan || '')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      const n = data.penalaranAI;
+      if (n) {
+        container.insertAdjacentHTML('beforeend', `
+          <div class="border-t-2 border-dashed border-indigo-200 pt-5 mt-6 rounded-xl bg-indigo-50/40 p-4 text-xs sm:text-sm space-y-2">
+            <div class="font-bold text-indigo-800 uppercase tracking-wider text-[11px]">Penalaran AI Mendalam (Panduan Guru)</div>
+            ${bagianNalar(n).map(([j, isi]) => `
+              <div>
+                <h4 class="font-bold text-slate-800">${escapeHtml(j)}</h4>
+                <ul class="list-disc pl-5 text-slate-700 space-y-0.5">${isi.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+              </div>
+            `).join('')}
+          </div>
+        `);
+      }
+
+      document.getElementById('btnDalami').disabled = false;
+      document.getElementById('emptyState').classList.add('hidden');
+      container.classList.remove('hidden');
+      document.getElementById('btnCopy').disabled = false;
+      document.getElementById('btnDownloadDocx').disabled = false;
+      document.getElementById('previewSubtitle').textContent = `${input.mapel} • ${input.jenjang} • ${meta.label}`;
+    }
+
+    // Event Submit Form dengan validasi JP > 0
+    document.getElementById('modulForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const jumlahJp = Number(document.getElementById('jumlahJp').value);
+      const menitPerJp = Number(document.getElementById('menitPerJp').value) || 40;
+
+      const input = {
+        mapel: document.getElementById('mapel').value.trim(),
+        materi: document.getElementById('materi').value.trim(),
+        namaGuru: document.getElementById('namaGuru').value.trim(),
+        nipGuru: document.getElementById('nipGuru').value.trim().replace(/^NIP[\s.:]*/i, ''),
+        jenjang: document.getElementById('jenjang').value,
+        jumlahJp,
+        modelPembelajaran: document.getElementById('modelPembelajaran').value,
+        strategiPembelajaran: document.getElementById('strategiPembelajaran').value.trim() || 'Diskusi kelompok dan presentasi',
+        metodePembelajaran: document.getElementById('metodePembelajaran').value.trim() || 'Tanya jawab, diskusi, dan penugasan',
+        teknikPembelajaran: document.getElementById('teknikPembelajaran').value.trim(),
+        sekolah: document.getElementById('sekolah').value.trim() || 'SMP Negeri 3 Mojolaban',
+        npsn: document.getElementById('npsn').value.trim(),
+        menitPerJp,
+        kotaTanggal: document.getElementById('kotaTanggal').value.trim() || 'Mojolaban, 28 Desember 2026',
+        namaKepsek: document.getElementById('namaKepsek').value.trim() || 'Kepala Sekolah',
+        nipKepsek: document.getElementById('nipKepsek').value.trim().replace(/^NIP[\s.:]*/i, '')
+      };
+
+      if (!input.mapel || !input.materi || !input.namaGuru) {
+        showError('Mohon lengkapi Mata Pelajaran, Materi / Topik Pokok, dan Nama Guru.');
+        return;
+      }
+      if (!Number.isFinite(jumlahJp) || jumlahJp <= 0) {
+        showError('Jumlah JP wajib diisi angka lebih dari 0 (contoh: 2, 3, 4, atau 6).');
+        return;
+      }
+
+      saveSchoolPreset();
+      const meta = computeJpMeta(jumlahJp, menitPerJp);
+
+      const btn = document.getElementById('btnGenerate');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+      const btnSpinner = document.getElementById('btnSpinner');
+
+      btn.disabled = true;
+      btnIcon.classList.add('hidden');
+      btnSpinner.classList.remove('hidden');
+      btnText.textContent = 'Menyusun RPP & 10 Soal...';
+
+      try {
+        document.getElementById('btnDalami').disabled = true;
+        let data = await generateModulWithGemini(input, meta);
+        if (document.getElementById('modeDalam').checked) {
+          btnText.textContent = 'Meninjau & memperdalam...';
+          try { data = await generateModulWithGemini(input, meta, data); }
+          catch (_) { showError('Tahap pendalaman gagal. Yang tampil adalah draf tahap pertama.'); }
+        }
+        currentModul = { input, data, meta };
+        renderPreview(input, data, meta);
+        showToast('RPP SMP & 10 Soal berhasil dibuat!');
+      } catch (err) {
+        const fallbackData = buildFallbackModul(input, meta);
+        currentModul = { input, data: fallbackData, meta };
+        renderPreview(input, fallbackData, meta);
+        showError(`AI tidak terhubung (${err.message}). Yang tampil adalah templat lokal lengkap, bukan hasil AI. Periksa kunci API, nama model, dan koneksi internet.`);
+      } finally {
+        btn.disabled = false;
+        btnIcon.classList.remove('hidden');
+        btnSpinner.classList.add('hidden');
+        btnText.textContent = 'Buat RPP SMP Sekarang';
+      }
+    });
+
+    const kunci = document.getElementById('apiKey');
+    try { kunci.value = sessionStorage.getItem('gemini_key') || ''; } catch (_) {}
+    kunci.addEventListener('input', () => { try { sessionStorage.setItem('gemini_key', kunci.value); } catch (_) {} });
+
+    document.getElementById('btnDalami').addEventListener('click', async (e) => {
+      if (!currentModul) return;
+      const tombol = e.currentTarget, utama = document.getElementById('btnGenerate');
+      const { input, data, meta } = currentModul;
+      clearError();
+      tombol.disabled = utama.disabled = true;
+      tombol.textContent = 'Memperdalam...';
+      try {
+        const baru = await generateModulWithGemini(input, meta, data);
+        currentModul = { input, data: baru, meta };
+        renderPreview(input, baru, meta);
+        showToast('RPP & 10 Soal sudah diperdalam.');
+      } catch (err) {
+        showError(`Gagal memperdalam (${err.message}). RPP sebelumnya tetap dipakai.`);
+      } finally {
+        tombol.disabled = utama.disabled = false;
+        tombol.textContent = 'Perdalam RPP & Soal Ini Lagi';
+      }
+    });
+
+    // Tombol Salin Draf
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const content = document.getElementById('previewContent');
+      if (!content) return;
+      try {
+        await navigator.clipboard.writeText(content.innerText);
+        showToast('Draf RPP & 10 Soal berhasil disalin ke clipboard!');
+      } catch (err) {
+        showToast('Gagal menyalin otomatis. Silakan blok teks dan tekan Ctrl+C.');
+      }
+    });
+
+    // Tombol Unduh .docx ASLI menggunakan library docx
+    document.getElementById('btnDownloadDocx').addEventListener('click', async () => {
+      if (!currentModul || typeof window.docx === 'undefined') {
+        showError('Library docx belum siap atau draf belum tersedia.');
+        return;
+      }
+
+      const { input, data, meta } = currentModul;
+      const {
+        Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+        WidthType, AlignmentType, BorderStyle, PageBreak,
+        Header, Footer, ShadingType, PageNumber
+      } = window.docx;
+
+      const borderGray = {
+        top: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" },
+        bottom: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" },
+        left: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" },
+        right: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" },
+      };
+      const noBorders = { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } };
+
+      const cell = (text, opts = {}) => new TableCell({
+        width: opts.width ? { size: opts.width, type: WidthType.PERCENTAGE } : undefined,
+        shading: opts.fill ? { type: ShadingType.CLEAR, fill: opts.fill } : undefined,
+        borders: opts.noBorder ? noBorders : borderGray,
+        margins: { top: 80, bottom: 80, left: 120, right: 120 },
+        children: Array.isArray(text)
+          ? text
+          : [new Paragraph({
+              alignment: opts.align || AlignmentType.LEFT,
+              spacing: { after: 40 },
+              children: [new TextRun({ text: String(text ?? ''), bold: !!opts.bold, size: opts.size || 20, font: "Calibri" })]
+            })]
+      });
+
+      const logo = (data, width, height) => new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [new window.docx.ImageRun({ data: Uint8Array.from(atob(data), c => c.charCodeAt(0)), transformation: { width, height } })]
+      });
+
+      const sectionTitle = (text) => new Paragraph({
+        spacing: { before: 220, after: 100 },
+        children: [new TextRun({ text, bold: true, size: 22, color: "1E3A8A", font: "Calibri" })]
+      });
+
+      const bulletList = (items = []) => items.map(item => new Paragraph({
+        bullet: { level: 0 },
+        spacing: { after: 40 },
+        children: [new TextRun({ text: String(item), size: 20, font: "Calibri" })]
+      }));
+
+      const nipGuruDoc = input.nipGuru.trim() ? `NIP ${input.nipGuru.trim()}` : 'NIP -';
+      const nipKepsekDoc = input.nipKepsek.trim() ? `NIP ${input.nipKepsek.trim()}` : 'NIP -';
+      const p = data.prinsipPembelajaranMendalam || {};
+      const soalList = Array.isArray(data.contohSoal) ? data.contohSoal : [];
+
+      const docChildren = [
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          columnWidths: [1400, 6838, 1400],
+          rows: [new TableRow({ children: [
+            cell([logo(LOGO_KAB, 68, 75)], { width: 15, noBorder: true }),
+            cell([
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [new TextRun({ text: "PEMERINTAH KABUPATEN SUKOHARJO", bold: true, size: 22, font: "Calibri" })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [new TextRun({ text: input.sekolah.toUpperCase(), bold: true, size: 26, font: "Calibri" })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: "Alamat: Desa Laban, Kec. Mojolaban, Kab. Sukoharjo Telp. (0271) 611073 | E-mail: smpn3_mojolaban@yahoo.co.id", size: 16, color: "475569", font: "Calibri" })] })
+            ], { width: 70, noBorder: true }),
+            cell([logo(LOGO_SMP, 68, 71)], { width: 15, noBorder: true })
+          ] })]
+        }),
+        new Paragraph({ border: { top: { style: BorderStyle.SINGLE, size: 18, color: "000000", space: 1 } }, spacing: { after: 80 } }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new TextRun({ text: "RENCANA PEMBELAJARAN MENDALAM (RPM)", bold: true, size: 24, color: "1E3A8A", font: "Calibri" })] }),
+
+        sectionTitle("A. IDENTITAS RPP"),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({ children: [cell("Satuan Pendidikan", { width: 32, bold: true, fill: "F1F5F9" }), cell(`${input.sekolah}${input.npsn ? ` (NPSN: ${input.npsn})` : ''}`, { width: 68 })] }),
+            new TableRow({ children: [cell("Mata Pelajaran", { width: 32, bold: true, fill: "F1F5F9" }), cell(input.mapel, { width: 68 })] }),
+            new TableRow({ children: [cell("Kelas / Fase", { width: 32, bold: true, fill: "F1F5F9" }), cell(`${input.jenjang} / Fase D`, { width: 68 })] }),
+            new TableRow({ children: [cell("Materi Pokok", { width: 32, bold: true, fill: "F1F5F9" }), cell(input.materi, { width: 68 })] }),
+            new TableRow({ children: [cell("Alokasi Waktu", { width: 32, bold: true, fill: "F1F5F9" }), cell(`${meta.label} (${meta.pertemuan} Pertemuan)`, { width: 68 })] }),
+            new TableRow({ children: [cell("Penyusun", { width: 32, bold: true, fill: "F1F5F9" }), cell(`${input.namaGuru} (${nipGuruDoc})`, { width: 68 })] }),
+          ]
+        }),
+
+        sectionTitle("B. RUMUS PEMBELAJARAN MENDALAM & DESAIN"),
+        new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "1. Dimensi Profil Lulusan: ", bold: true, size: 20, font: "Calibri" }), new TextRun({ text: (data.dimensiProfilLulusan || RUMUS_8_DIMENSI).join(', '), size: 20, font: "Calibri" })] }),
+        new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "2. Prinsip Pembelajaran Mendalam:", bold: true, size: 20, font: "Calibri" })] }),
+        ...bulletList([
+          `Berkesadaran: ${p.berkesadaran || '-'}`,
+          `Bermakna: ${p.bermakna || '-'}`,
+          `Menggembirakan: ${p.menggembirakan || '-'}`
+        ]),
+        new Paragraph({ spacing: { before: 40, after: 40 }, children: [new TextRun({ text: "3. Kerangka Pembelajaran:", bold: true, size: 20, font: "Calibri" })] }),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({ children: [cell("Praktik Pedagogis", { width: 30, bold: true, fill: "F8FAFC" }), cell(data.praktikPedagogis || `${input.modelPembelajaran} | ${input.strategiPembelajaran} | ${input.metodePembelajaran}`, { width: 70 })] }),
+            new TableRow({ children: [cell("Lingkungan Pembelajaran", { width: 30, bold: true, fill: "F8FAFC" }), cell(data.lingkunganPembelajaran || '-', { width: 70 })] }),
+            new TableRow({ children: [cell("Pemanfaatan Digital", { width: 30, bold: true, fill: "F8FAFC" }), cell(data.pemanfaatanDigital || '-', { width: 70 })] }),
+            new TableRow({ children: [cell("Kemitraan Pembelajaran", { width: 30, bold: true, fill: "F8FAFC" }), cell(data.kemitraanPembelajaran || '-', { width: 70 })] }),
+          ]
+        }),
+        new Paragraph({ spacing: { before: 80, after: 40 }, children: [new TextRun({ text: "Capaian Pembelajaran: ", bold: true, size: 20, font: "Calibri" }), new TextRun({ text: data.capaianPembelajaran || '', size: 20, font: "Calibri" })] }),
+        new Paragraph({ children: [new TextRun({ text: "Tujuan Pembelajaran:", bold: true, size: 20, font: "Calibri" })] }),
+        ...bulletList(data.tujuanPembelajaran),
+        new Paragraph({ spacing: { before: 60 }, children: [new TextRun({ text: "Pertanyaan Pemantik:", bold: true, size: 20, font: "Calibri" })] }),
+        ...bulletList(data.pertanyaanPemantik),
+        new Paragraph({ spacing: { before: 60, after: 40 }, children: [new TextRun({ text: "Diferensiasi: ", bold: true, size: 20, font: "Calibri" }), new TextRun({ text: data.diferensiasi || '', size: 20, font: "Calibri" })] }),
+
+        sectionTitle("C. LANGKAH-LANGKAH PEMBELAJARAN (3 PENGALAMAN BELAJAR)"),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({ children: [cell("Tahap", { width: 25, bold: true, fill: "EEF2FF" }), cell("Uraian Kegiatan", { width: 75, bold: true, fill: "EEF2FF" })] }),
+            new TableRow({ children: [cell(`Awal (${data.kegiatanAwal?.durasi || meta.awalDurasi})`, { width: 25, bold: true, fill: "F8FAFC" }), cell(bulletList(data.kegiatanAwal?.langkah), { width: 75 })] }),
+            new TableRow({ children: [cell(`Inti 1: Memahami (${data.kegiatanInti?.memahami?.durasi || meta.memahamiDurasi})`, { width: 25, bold: true, fill: "F8FAFC" }), cell(bulletList(data.kegiatanInti?.memahami?.langkah), { width: 75 })] }),
+            new TableRow({ children: [cell(`Inti 2: Mengaplikasi (${data.kegiatanInti?.mengaplikasi?.durasi || meta.mengaplikasiDurasi})`, { width: 25, bold: true, fill: "F8FAFC" }), cell(bulletList(data.kegiatanInti?.mengaplikasi?.langkah), { width: 75 })] }),
+            new TableRow({ children: [cell(`Inti 3: Merefleksi (${data.kegiatanInti?.merefleksi?.durasi || meta.merefleksiDurasi})`, { width: 25, bold: true, fill: "F8FAFC" }), cell(bulletList(data.kegiatanInti?.merefleksi?.langkah), { width: 75 })] }),
+            new TableRow({ children: [cell(`Penutup (${data.kegiatanPenutup?.durasi || meta.tutupDurasi})`, { width: 25, bold: true, fill: "F8FAFC" }), cell(bulletList(data.kegiatanPenutup?.langkah), { width: 75 })] }),
+          ]
+        }),
+
+        sectionTitle("D. ASESMEN & RUBRIK PENILAIAN"),
+        new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Awal: ", bold: true, size: 20, font: "Calibri" }), new TextRun({ text: data.asesmen?.awal || '', size: 20, font: "Calibri" })] }),
+        new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Proses: ", bold: true, size: 20, font: "Calibri" }), new TextRun({ text: data.asesmen?.proses || '', size: 20, font: "Calibri" })] }),
+        new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: "Akhir: ", bold: true, size: 20, font: "Calibri" }), new TextRun({ text: data.asesmen?.akhir || '', size: 20, font: "Calibri" })] }),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({ children: [cell("Kriteria", { width: 22, bold: true, fill: "F1F5F9" }), cell("Sangat Baik (4)", { width: 26, bold: true, fill: "F1F5F9" }), cell("Baik (3)", { width: 26, bold: true, fill: "F1F5F9" }), cell("Cukup (2)", { width: 26, bold: true, fill: "F1F5F9" })] }),
+            ...(data.rubrik || []).map(r => new TableRow({
+              children: [cell(r.kriteria, { width: 22, bold: true }), cell(r.sangatBaik, { width: 26 }), cell(r.baik, { width: 26 }), cell(r.cukup, { width: 26 })]
+            }))
+          ]
+        }),
+
+        new Paragraph({ spacing: { before: 320 } }),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({
+              children: [
+                cell([
+                  new Paragraph({ children: [new TextRun({ text: "Mengetahui,", size: 20, font: "Calibri" })] }),
+                  new Paragraph({ spacing: { after: 700 }, children: [new TextRun({ text: `Kepala ${input.sekolah}`, size: 20, font: "Calibri" })] }),
+                  new Paragraph({ children: [new TextRun({ text: input.namaKepsek, bold: true, underline: {}, size: 20, font: "Calibri" })] }),
+                  new Paragraph({ children: [new TextRun({ text: nipKepsekDoc, size: 18, font: "Calibri" })] })
+                ], { width: 50, noBorder: true }),
+                cell([
+                  new Paragraph({ children: [new TextRun({ text: input.kotaTanggal, size: 20, font: "Calibri" })] }),
+                  new Paragraph({ spacing: { after: 700 }, children: [new TextRun({ text: "Guru Mata Pelajaran", size: 20, font: "Calibri" })] }),
+                  new Paragraph({ children: [new TextRun({ text: input.namaGuru, bold: true, underline: {}, size: 20, font: "Calibri" })] }),
+                  new Paragraph({ children: [new TextRun({ text: nipGuruDoc, size: 18, font: "Calibri" })] })
+                ], { width: 50, noBorder: true })
+              ]
+            })
+          ]
+        }),
+
+        // Halaman Baru: LKM
+        new Paragraph({ children: [new PageBreak()] }),
+        sectionTitle(`LAMPIRAN 1: ${data.lkpd?.judul || 'LEMBAR KERJA MURID (LKM)'}`),
+        new Paragraph({ children: [new TextRun({ text: "Petunjuk:", bold: true, size: 20, font: "Calibri" })] }),
+        ...bulletList(data.lkpd?.petunjuk),
+        new Paragraph({ spacing: { before: 80 }, children: [new TextRun({ text: "Aktivitas:", bold: true, size: 20, font: "Calibri" })] }),
+        ...bulletList(data.lkpd?.aktivitas)
+      ];
+
+      // Tambahkan Lampiran 2: 10 Contoh Soal + Kunci Jawaban
+      if (soalList.length) {
+        docChildren.push(sectionTitle("LAMPIRAN 2: 5 CONTOH SOAL & KUNCI JAWABAN"));
+        soalList.forEach((s, idx) => {
+          docChildren.push(new Paragraph({
+            spacing: { before: 100, after: 40 },
+            children: [new TextRun({ text: `${s.nomor || idx + 1}. [${s.bentuk || 'Soal'} • ${s.level || 'HOTS'}] ${s.pertanyaan || ''}`, bold: true, size: 20, font: "Calibri" })]
+          }));
+          if (Array.isArray(s.opsi) && s.opsi.length) {
+            s.opsi.forEach(o => docChildren.push(new Paragraph({
+              spacing: { after: 20 },
+              indent: { left: 360 },
+              children: [new TextRun({ text: String(o), size: 20, font: "Calibri" })]
+            })));
+          }
+          docChildren.push(new Paragraph({
+            spacing: { after: 20 },
+            indent: { left: 360 },
+            children: [
+              new TextRun({ text: "Kunci Jawaban: ", bold: true, color: "065F46", size: 19, font: "Calibri" }),
+              new TextRun({ text: String(s.kunciJawaban || '-'), size: 19, font: "Calibri" })
+            ]
+          }));
+          docChildren.push(new Paragraph({
+            spacing: { after: 60 },
+            indent: { left: 360 },
+            children: [
+              new TextRun({ text: "Pembahasan: ", bold: true, size: 19, font: "Calibri" }),
+              new TextRun({ text: String(s.pembahasan || '-'), size: 19, font: "Calibri" })
+            ]
+          }));
+        });
+      }
+
+      // Tambahkan Lampiran 3: Penalaran AI Mendalam
+      if (data.penalaranAI) {
+        docChildren.push(sectionTitle("LAMPIRAN 3: PENALARAN AI MENDALAM (PANDUAN GURU)"));
+        bagianNalar(data.penalaranAI).forEach(([judul, isi]) => {
+          docChildren.push(new Paragraph({ spacing: { before: 60 }, children: [new TextRun({ text: judul, bold: true, size: 20, font: "Calibri" })] }));
+          docChildren.push(...bulletList(isi));
+        });
+      }
+
+      const doc = new Document({
+        sections: [{
+          properties: { page: { margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 } } },
+          headers: {
+            default: new Header({
+              children: [new Paragraph({
+                alignment: AlignmentType.RIGHT,
+                children: [new TextRun({ text: `RPP ${input.mapel} (${input.jenjang}) — ${input.sekolah}`, size: 16, color: "64748B", italics: true, font: "Calibri" })]
+              })]
+            })
+          },
+          footers: {
+            default: new Footer({
+              children: [new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({ text: `${input.sekolah}  |  Halaman `, size: 16, color: "64748B", font: "Calibri" }),
+                  new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "64748B", font: "Calibri" }),
+                  new TextRun({ text: " dari ", size: 16, color: "64748B", font: "Calibri" }),
+                  new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16, color: "64748B", font: "Calibri" })
+                ]
+              })]
+            })
+          },
+          children: docChildren
+        }]
+      });
+
+      try {
+        const blob = await Packer.toBlob(doc);
+        const safeMapel = input.mapel.replace(/[^a-zA-Z0-9]+/g, '_');
+        saveAs(blob, `RPP_${safeMapel}_${input.jenjang.replace(/\s+/g, '')}.docx`);
+        showToast('File .docx berhasil diunduh!');
+      } catch (err) {
+        showError(`Gagal mengekspor .docx: ${err.message}`);
+      }
+    });
+  </script>
+</body>
+</html>
